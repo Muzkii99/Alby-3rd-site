@@ -143,15 +143,13 @@ function About() {
 
 function Fleet() {
   const cars = [
-    { name: "Toyota RAV4", type: "SUV", seats: 5, transmission: "Automatic", price: "$65", image: "/dji_mimo_20261224_112850_0_1798694431037_photo.jpg
-", description: "Perfect for couples or small families exploring the island." },
+    { name: "Toyota RAV4", type: "SUV", seats: 5, transmission: "Automatic", price: "$65", image: "/dji_mimo_20261224_112850_0_1798694431037_photo.jpg", description: "Perfect for couples or small families exploring the island." },
     { name: "Toyota RAV4", type: "SUV", seats: 5, transmission: "Automatic", price: "$95", image: "🚙", description: "Great for families and adventures to remote beaches." },
     { name: "Nissan Xtrail", type: "SUV", seats: 8, transmission: "Automatic", price: "$120", image: "🚐", description: "Ideal for groups and family trips around Samoa." },
-    { name: "Mitsubishi Helica", type: "Van", seats: 8, transmission: "Automatic", price: "$110", image: "🛻", description: "Budget-friendly option for solo travelers or couples." },
-    { name: "LDV T60", type: "Pickup Truck", seats: 5, transmission: "Automatic", price: "$50", image: "🚗", description: "Perfect for rugged terrain and carrying equipment."},
-    { name: "LDV V80", type: "Van", seats: 7, transmission: "Automatic", price: "$130", image: "dji_mimo_20261224_112902_0_1798694431022_photo", description: "The ultimate vehicle for exploring all of Samoa." },
+    { name: "Mitsubishi Helica", type: "Van", seats: 8, transmission: "Automatic", price: "$110", image: "🛻", description: "Spacious and comfortable for large groups and family trips." },
+    { name: "LDV T60", type: "Pickup Truck", seats: 5, transmission: "Automatic", price: "$50", image: "🚗", description: "Perfect for rugged terrain and carrying equipment." },
+    { name: "LDV V80", type: "Van", seats: 7, transmission: "Automatic", price: "$130", image: "/dji_mimo_20261224_112902_0_1798694431022_photo.jpg", description: "The ultimate vehicle for exploring all of Samoa." },
     { name: "Outlander 206", type: "4WD", seats: 5, transmission: "Automatic", price: "$130", image: "🚙", description: "The ultimate vehicle for exploring all of Samoa." },
-
   ];
 
   return (
@@ -166,8 +164,12 @@ function Fleet() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cars.map((car, index) => (
             <div key={index} className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100">
-              <div className="bg-gradient-to-br from-blue-50 to-gray-50 p-8 flex items-center justify-center">
-                <span className="text-6xl">{car.image}</span>
+              <div className="bg-gradient-to-br from-blue-50 to-gray-50 p-8 flex items-center justify-center h-56">
+                {car.image.startsWith('/') ? (
+                  <img src={car.image} alt={car.name} className="w-full h-full object-contain" />
+                ) : (
+                  <span className="text-6xl">{car.image}</span>
+                )}
               </div>
               <div className="p-6">
                 <div className="flex items-center justify-between mb-2">
@@ -336,12 +338,13 @@ function Contact() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Vehicle of Interest</label>
                 <select name="vehicle" className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition">
                   <option value="">Select a vehicle (optional)</option>
-                  <option value="Toyota Corolla">Toyota Corolla – Sedan ($65/day)</option>
-                  <option value="Toyota RAV4">Toyota RAV4 – SUV ($95/day)</option>
-                  <option value="Hyundai iLoad">Hyundai iLoad – Van ($120/day)</option>
-                  <option value="Toyota Hilux">Toyota Hilux – Pickup ($110/day)</option>
-                  <option value="Suzuki Swift">Suzuki Swift – Compact ($50/day)</option>
-                  <option value="Mitsubishi Pajero">Mitsubishi Pajero – 4WD ($130/day)</option>
+                  <option value="Toyota RAV4 (SUV)">Toyota RAV4 – SUV ($65/day)</option>
+                  <option value="Toyota RAV4 (SUV) 2">Toyota RAV4 – SUV ($95/day)</option>
+                  <option value="Nissan Xtrail">Nissan Xtrail – SUV ($120/day)</option>
+                  <option value="Mitsubishi Helica">Mitsubishi Helica – Van ($110/day)</option>
+                  <option value="LDV T60">LDV T60 – Pickup Truck ($50/day)</option>
+                  <option value="LDV V80">LDV V80 – Van ($130/day)</option>
+                  <option value="Outlander 206">Outlander 206 – 4WD ($130/day)</option>
                   <option value="Not sure">Not sure yet (Please advise)</option>
                 </select>
               </div>

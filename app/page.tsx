@@ -143,12 +143,14 @@ function About() {
 
 function Fleet() {
   const cars = [
-    { name: "Toyota Corolla", type: "Sedan", seats: 5, transmission: "Automatic", price: "$65", image: "🚗", description: "Perfect for couples or small families exploring the island." },
+    { name: "Toyota RAV4", type: "SUV", seats: 5, transmission: "Automatic", price: "$65", image: "🚗", description: "Perfect for couples or small families exploring the island." },
     { name: "Toyota RAV4", type: "SUV", seats: 5, transmission: "Automatic", price: "$95", image: "🚙", description: "Great for families and adventures to remote beaches." },
-    { name: "Hyundai iLoad", type: "Van", seats: 8, transmission: "Automatic", price: "$120", image: "🚐", description: "Ideal for groups and family trips around Samoa." },
-    { name: "Toyota Hilux", type: "Pickup", seats: 5, transmission: "Automatic", price: "$110", image: "🛻", description: "Perfect for rugged terrain and carrying equipment." },
-    { name: "Suzuki Swift", type: "Compact", seats: 4, transmission: "Automatic", price: "$50", image: "🚗", description: "Budget-friendly option for solo travelers or couples." },
-    { name: "Mitsubishi Pajero", type: "4WD", seats: 7, transmission: "Automatic", price: "$130", image: "🚙", description: "The ultimate vehicle for exploring all of Samoa." },
+    { name: "Nissan Xtrail", type: "SUV", seats: 8, transmission: "Automatic", price: "$120", image: "🚐", description: "Ideal for groups and family trips around Samoa." },
+    { name: "Mitsubishi Helica", type: "Van", seats: 8, transmission: "Automatic", price: "$110", image: "🛻", description: "Perfect for rugged terrain and carrying equipment." },
+    { name: "LDV T60", type: "Pickup Truck", seats: 5, transmission: "Automatic", price: "$50", image: "🚗", description: "Budget-friendly option for solo travelers or couples." },
+    { name: "LDV V80", type: "Van", seats: 7, transmission: "Automatic", price: "$130", image: "🚙", description: "The ultimate vehicle for exploring all of Samoa." },
+    { name: "Outlander 206", type: "4WD", seats: 5, transmission: "Automatic", price: "$130", image: "🚙", description: "The ultimate vehicle for exploring all of Samoa." },
+
   ];
 
   return (
